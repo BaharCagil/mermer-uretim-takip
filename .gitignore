@@ -9,3 +9,6 @@ __pycache__/
 # IDE ve İşletim Sistemi dosyaları
 .DS_Store
 .vscode/
+
+# Kurulum çıktısı
+kurulum_log.txt
