@@ -53,9 +53,11 @@ docker start sql_server_2022
 python3 -m venv venv && source venv/bin/activate
 pip install -r requirements.txt
 
-python3 kurulum.py --demo        # veritabanını sıfırdan kurar, örnek veriyi yükler, demo testlerini çalıştırır
-uvicorn api:app --reload         # http://127.0.0.1:8000
+python3 kurulum.py --demo        # yalnızca ilk seferde: veritabanını kurar, örnek veriyi yükler, demo testlerini çalıştırır
+python3 baslat.py                # Docker'ı başlatır, bağlantıyı dener, uygulamayı tarayıcıda kendiliğinden açar
 ```
+
+Geliştirme sırasında kod değişince sunucunun kendini yenilemesi için `uvicorn api:app --reload` da kullanılabilir.
 
 Bağlantı bilgileri `db_connection.py` içindeki varsayılanlardan ya da `MSSQL_HOST`, `MSSQL_PORT`, `MSSQL_USER`, `MSSQL_SA_PASSWORD`, `MSSQL_DB` ortam değişkenlerinden okunur.
 
@@ -91,6 +93,7 @@ database/
 api.py                       FastAPI uç noktaları
 db_connection.py             veritabanı erişim katmanı
 kurulum.py                   kurulum ve doğrulama betiği
+baslat.py                    tek komutla başlatma (Docker + tarayıcı)
 web/                         arayüz (index.html, style.css, app.js, yerel fontlar ve Chart.js)
 eski_surum/                  ilk sürümün dosyaları (Streamlit arayüzü)
 ```
