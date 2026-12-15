@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mermer ERP · Üretim ve Stok Takip</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236A1128'/%3E%3Cpath d='M8 22l6-12 4 7 2-3 4 8z' fill='%23F7F3EF'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<script src="/vendor/chart.umd.min.js" defer></script>
+<script src="/app.js" defer></script>
+</head>
+<body>
+
+<!-- ============ GİRİŞ ============ -->
+<div id="giris" class="giris" hidden>
+  <div class="giris-sol">
+    <div class="marka marka-buyuk">
+      <span class="marka-isaret"><svg viewBox="0 0 32 32"><path d="M6 24l7-14 5 8 2.5-3.5L26 24z"/></svg></span>
+      <span>Mermer<b>ERP</b></span>
+    </div>
+    <div class="giris-slogan">
+      <h1>Bloktan sevkiyata,<br>her metrekare kayıt altında.</h1>
+      <p>Blok kabulü, plaka kesimi, kasalama ve sevkiyat tek sistemde. İş kuralları SQL Server’da T-SQL ile çalışır.</p>
+    </div>
+    <div class="giris-alt">VTYS Dönem Projesi · Bahar Çağıl · Asya Berker</div>
+  </div>
+  <div class="giris-sag">
+    <form id="girisForm" class="giris-kart" autocomplete="off">
+      <h2>Oturum aç</h2>
+      <p class="soluk">Devam etmek için kullanıcı bilgilerinizi girin.</p>
+      <label>Kullanıcı adı<input name="kullanici" required autofocus></label>
+      <label>Şifre<input name="sifre" type="password" required></label>
+      <div id="girisHata" class="form-hata" hidden></div>
+      <button class="btn btn-ana btn-genis" type="submit">Giriş yap</button>
+      <p class="ipucu">Deneme: <code>admin</code> / <code>1234</code> · <code>saha_isci</code> / <code>0000</code></p>
+    </form>
+  </div>
+</div>
+
+<!-- ============ UYGULAMA ============ -->
+<div id="uygulama" class="uygulama" hidden>
+  <aside class="yan">
+    <div class="marka">
+      <span class="marka-isaret"><svg viewBox="0 0 32 32"><path d="M6 24l7-14 5 8 2.5-3.5L26 24z"/></svg></span>
+      <span>Mermer<b>ERP</b></span>
+    </div>
+    <nav id="menu" class="menu"></nav>
+    <div class="yan-alt">
+      <div class="kullanici-kart">
+        <span id="avatar" class="avatar"></span>
+        <div><b id="kAd"></b><small id="kYetki"></small></div>
+      </div>
+      <button id="cikisBtn" class="btn btn-hayalet btn-genis">Çıkış yap</button>
+    </div>
+  </aside>
+  <main class="ana">
+    <header class="ust">
+      <div>
+        <p id="sayfaUst" class="ust-etiket"></p>
+        <h1 id="sayfaBaslik"></h1>
+      </div>
+      <div class="ust-sag">
+        <span class="db-durum"><i></i>SQL Server · MermerUretimVT</span>
+        <span id="bugun" class="soluk"></span>
+      </div>
+    </header>
+    <section id="icerik" class="icerik"></section>
+  </main>
+</div>
+
+<div id="bildirimler" class="bildirimler" aria-live="polite"></div>
+<div id="modal" class="modal" hidden><div class="modal-kutu" id="modalKutu"></div></div>
+</body>
+</html>
