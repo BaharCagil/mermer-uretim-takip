@@ -8,6 +8,7 @@ saklı yordamlara iletir. İş kuralları, doğrulama ve transaction'lar SQL Ser
 Çalıştırma:  uvicorn api:app --reload      →  http://127.0.0.1:8000
 """
 import json
+import os
 import secrets
 from datetime import date
 from pathlib import Path
@@ -78,7 +79,8 @@ def giris(g: GirisIstek, response: Response):
     belirtec = secrets.token_urlsafe(32)
     OTURUMLAR[belirtec] = {"kullanici": satir[0]["KullaniciAdi"], "ad": satir[0]["AdSoyad"],
                            "yetki": satir[0]["Yetki"]}
-    response.set_cookie("oturum", belirtec, httponly=True, samesite="strict")
+    response.set_cookie("oturum", belirtec, httponly=True, samesite="strict",
+                        secure=bool(os.getenv("RENDER")))  # canlıda (Render) yalnızca HTTPS
     return OTURUMLAR[belirtec]
 
 

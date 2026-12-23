@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: mermer-erp
+    runtime: python
+    plan: free
+    region: frankfurt
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn api:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: MSSQL_HOST
+        sync: false
+      - key: MSSQL_PORT
+        value: "1433"
+      - key: MSSQL_USER
+        sync: false
+      - key: MSSQL_SA_PASSWORD
+        sync: false
+      - key: MSSQL_DB
+        sync: false

@@ -113,5 +113,5 @@ if __name__ == "__main__":
             sys.exit(1)
     conn.close()
     ozet()
-    yaz("\nKurulum tamamlandı. Uygulama:  streamlit run app.py")
+    yaz("\nKurulum tamamlandı. Uygulama:  python3 baslat.py")
     yaz("Giriş: admin / 1234 (Yönetici)  ·  saha_isci / 0000 (Operatör)")

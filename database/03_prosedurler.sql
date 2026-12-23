@@ -47,30 +47,45 @@ BEGIN
 END;
 GO
 
--- Giriş: şifre özeti karşılaştırılır; 5 hatalı denemede hesap kilitlenir
+-- Giriş: şifre özeti karşılaştırılır; 5 hatalı denemede hesap 15 dakika
+-- kilitlenir, süre dolunca kilit kendiliğinden açılır
 CREATE OR ALTER PROCEDURE dbo.sp_KullaniciGiris
     @KullaniciAdi NVARCHAR(50),
     @Sifre        NVARCHAR(100)
 AS
 BEGIN
     SET NOCOUNT ON;
-    DECLARE @ID INT, @Hash VARBINARY(32), @Tuz UNIQUEIDENTIFIER, @Aktif BIT, @Hatali TINYINT;
+    DECLARE @ID INT, @Hash VARBINARY(32), @Tuz UNIQUEIDENTIFIER, @Aktif BIT,
+            @Kilit DATETIME2(0), @Simdi DATETIME2(0) = SYSDATETIME(), @Mesaj NVARCHAR(200);
 
-    SELECT @ID = KullaniciID, @Hash = SifreHash, @Tuz = Tuz, @Aktif = Aktif, @Hatali = HataliDeneme
+    SELECT @ID = KullaniciID, @Hash = SifreHash, @Tuz = Tuz, @Aktif = Aktif, @Kilit = KilitBitis
     FROM dbo.Kullanicilar WHERE KullaniciAdi = @KullaniciAdi;
 
     IF @ID IS NULL
         THROW 50003, N'Kullanıcı adı veya şifre hatalı.', 1;
-    IF @Aktif = 0 OR @Hatali >= 5
-        THROW 50004, N'Hesap kilitli. Yöneticinize başvurun.', 1;
+    IF @Aktif = 0
+        THROW 50004, N'Hesap pasif. Yöneticinize başvurun.', 1;
+
+    IF @Kilit > @Simdi
+    BEGIN
+        SET @Mesaj = CONCAT(N'Çok fazla hatalı deneme. Hesap ',
+            CEILING(DATEDIFF(SECOND, @Simdi, @Kilit) / 60.0), N' dakika sonra açılacak.');
+        THROW 50005, @Mesaj, 1;
+    END
+
+    IF @Kilit IS NOT NULL       -- kilit süresi dolmuş: sayaç sıfırdan başlar
+        UPDATE dbo.Kullanicilar SET HataliDeneme = 0, KilitBitis = NULL WHERE KullaniciID = @ID;
 
     IF @Hash <> dbo.fn_SifreHash(@Sifre, @Tuz)
     BEGIN
-        UPDATE dbo.Kullanicilar SET HataliDeneme = HataliDeneme + 1 WHERE KullaniciID = @ID;
+        UPDATE dbo.Kullanicilar
+        SET HataliDeneme = HataliDeneme + 1,
+            KilitBitis   = CASE WHEN HataliDeneme + 1 >= 5 THEN DATEADD(MINUTE, 15, @Simdi) END
+        WHERE KullaniciID = @ID;
         THROW 50003, N'Kullanıcı adı veya şifre hatalı.', 1;
     END
 
-    UPDATE dbo.Kullanicilar SET HataliDeneme = 0, SonGiris = SYSDATETIME() WHERE KullaniciID = @ID;
+    UPDATE dbo.Kullanicilar SET HataliDeneme = 0, KilitBitis = NULL, SonGiris = @Simdi WHERE KullaniciID = @ID;
     INSERT INTO dbo.IslemLog (Tablo, IslemTipi, KayitID, Aciklama, Kullanici)
     VALUES (N'Kullanicilar', N'Giriş', @ID, N'Başarılı giriş', @KullaniciAdi);
 

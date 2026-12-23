@@ -42,7 +42,7 @@ API tablolara doğrudan `INSERT`/`UPDATE`/`DELETE` göndermez. Veriyi değiştir
 | Tetikleyiciler | `trg_KasaKapasiteKontrol`, `trg_Plakalar_HareketLog`, `trg_Bloklar_SilmeKorumasi` (INSTEAD OF), `trg_Siparisler_DurumLog`, `trg_DDL_TabloKoruma` (DDL) |
 | Diğer | `seq_KasaNo` (SEQUENCE), `rol_Operator` / `rol_Yonetici`, 6 nonclustered indeks |
 
-Güvenlik: şifreler SHA2-256 + kullanıcıya özel tuz ile saklanır, 5 hatalı denemede hesap kilitlenir; tüm sorgular parametrelidir (SQL injection kapalı); giriş yapan kullanıcının adı `SESSION_CONTEXT` ile işlem günlüğüne yazılır.
+Güvenlik: şifreler SHA2-256 + kullanıcıya özel tuz ile saklanır, 5 hatalı denemede hesap 15 dakika kilitlenir ve kendiliğinden açılır; tüm sorgular parametrelidir (SQL injection kapalı); giriş yapan kullanıcının adı `SESSION_CONTEXT` ile işlem günlüğüne yazılır.
 
 ## Kurulum
 

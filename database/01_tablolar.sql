@@ -141,6 +141,7 @@ CREATE TABLE dbo.Kullanicilar (
     Yetki         NVARCHAR(15)    NOT NULL CONSTRAINT CK_Kullanici_Yetki CHECK (Yetki IN (N'Yönetici', N'Operatör')),
     Aktif         BIT             NOT NULL DEFAULT 1,
     HataliDeneme  TINYINT         NOT NULL DEFAULT 0,
+    KilitBitis    DATETIME2(0)    NULL,            -- 5 hatalı denemede dolar; bu saate kadar giriş kapalı
     SonGiris      DATETIME2(0)    NULL
 );
 GO

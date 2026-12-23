@@ -99,6 +99,38 @@ BEGIN CATCH
 END CATCH
 GO
 
+PRINT N'===== DEMO 7: 5 hatalı giriş — hesap 15 dakika kilitlenir, sonra açılır =====';
+EXEC dbo.sp_KullaniciEkle N'demo_kilit', N'Kilit Denemesi', N'dogru1', N'Operatör';
+DECLARE @i INT = 1;
+WHILE @i <= 5
+BEGIN
+    BEGIN TRY
+        EXEC dbo.sp_KullaniciGiris N'demo_kilit', N'yanlis';
+    END TRY
+    BEGIN CATCH
+        PRINT CONCAT(N'  ', @i, N'. deneme — HATA ', ERROR_NUMBER(), N': ', ERROR_MESSAGE());
+    END CATCH
+    SET @i += 1;
+END
+BEGIN TRY
+    EXEC dbo.sp_KullaniciGiris N'demo_kilit', N'dogru1';        -- şifre doğru ama hesap kilitli
+    PRINT N'  BEKLENMEDİK: kilitli hesap giriş yaptı';
+END TRY
+BEGIN CATCH
+    PRINT CONCAT(N'  Doğru şifre, kilitliyken — HATA ', ERROR_NUMBER(), N': ', ERROR_MESSAGE());
+END CATCH
+-- 15 dakika geçmiş gibi yap
+UPDATE dbo.Kullanicilar SET KilitBitis = DATEADD(MINUTE, -1, SYSDATETIME()) WHERE KullaniciAdi = N'demo_kilit';
+BEGIN TRY
+    EXEC dbo.sp_KullaniciGiris N'demo_kilit', N'dogru1';
+    PRINT N'  Süre dolunca: giriş başarılı';
+END TRY
+BEGIN CATCH
+    PRINT CONCAT(N'  BEKLENMEDİK HATA ', ERROR_NUMBER(), N': ', ERROR_MESSAGE());
+END CATCH
+DELETE FROM dbo.Kullanicilar WHERE KullaniciAdi = N'demo_kilit';
+GO
+
 PRINT N'===== Son 8 log kaydı =====';
 SELECT TOP 8 Tarih, Tablo, IslemTipi, Aciklama, Kullanici FROM dbo.IslemLog ORDER BY LogID DESC;
 GO
