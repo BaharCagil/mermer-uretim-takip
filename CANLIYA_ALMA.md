@@ -103,7 +103,7 @@ Adresi açın, `admin` / `1234` ile girin; yönetici panelinde 2.771 m² stok g�
 
 ## Hocalara gönderilecek mesaj
 
-> Mermer Üretim ve Stok Takip ERP projemizin canlı adresi: https://mermer-erp-xxxx.onrender.com
+> Mermer Üretim ve Stok Takip ERP projemizin canlı adresi: https://mermer-erp.onrender.com
 > Yönetici: admin / 1234 · Operatör: saha_isci / 0000
 > Ücretsiz sunucuda çalıştığı için ilk açılışta 1–2 dakika beklemek gerekebilir; açılmazsa sayfayı yenileyin.
 > Kaynak kod: https://github.com/BaharCagil/mermer-uretim-takip

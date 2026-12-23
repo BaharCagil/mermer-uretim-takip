@@ -12,3 +12,6 @@ __pycache__/
 
 # Kurulum çıktısı
 kurulum_log.txt
+
+# Ödev teslim paketi
+teslim/

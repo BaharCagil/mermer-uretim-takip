@@ -3,7 +3,24 @@
 Bir mermer fabrikasının ocaktan gelen bloktan müşteriye giden kasaya kadar tüm akışını yöneten ERP sistemi. İş kurallarının tamamı **Microsoft SQL Server 2022** üzerinde **T-SQL** ile yazılmıştır; web arayüzü yalnızca sunum katmanıdır.
 
 Fırat Üniversitesi · Yapay Zekâ ve Veri Mühendisliği · **Veri Tabanı Yönetim Sistemleri** dönem projesi
-Hazırlayanlar: **Bahar Çağıl** (250291001) · **Asya Berker** (250291017)
+
+| Hazırlayan | Öğrenci numarası |
+| --- | --- |
+| Bahar Çağıl | 250291001 |
+| Asya Berker | 250291017 |
+
+## Canlı uygulama
+
+**https://mermer-erp.onrender.com**
+
+| Rol | Kullanıcı adı | Şifre |
+| --- | --- | --- |
+| Yönetici (tüm modüller) | `admin` | `1234` |
+| Operatör (üretim modülleri) | `saha_isci` | `0000` |
+
+Site bir süre kullanılmayınca uykuya geçer; ilk açılış 1-2 dakika sürebilir. Üst üste 5 hatalı girişte hesap 15 dakika kilitlenir.
+
+Kaynak kod: https://github.com/BaharCagil/mermer-uretim-takip
 
 ---
 
@@ -30,6 +47,14 @@ SQL Server 2022 (Docker) · MermerUretimVT
 ```
 
 API tablolara doğrudan `INSERT`/`UPDATE`/`DELETE` göndermez. Veriyi değiştiren her işlem bir saklı yordamdan geçer; kural ihlal edilirse transaction geri alınır ve hata mesajı (`THROW 500xx`) arayüzde gösterilir.
+
+Canlı ortamda uygulama Render'da, veritabanı Azure SQL Database'de çalışır (`CANLIYA_ALMA.md`).
+
+## ER diyagramı
+
+![ER diyagramı](docs/er_diyagrami.png)
+
+`Kullanicilar` ve `IslemLog` tablolarının diğer tablolarla yabancı anahtar ilişkisi yoktur; günlük, silinen kayıtların izini de koruyabilmek için bağımsız tutulur.
 
 ## T-SQL nesneleri
 
@@ -94,6 +119,9 @@ api.py                       FastAPI uç noktaları
 db_connection.py             veritabanı erişim katmanı
 kurulum.py                   kurulum ve doğrulama betiği
 baslat.py                    tek komutla başlatma (Docker + tarayıcı)
+docs/                        ER diyagramı (PNG, PDF)
+kurulum_azure.py             Azure SQL kurulum betiği
+render.yaml                  Render yayın ayarları
 web/                         arayüz (index.html, style.css, app.js, yerel fontlar ve Chart.js)
 eski_surum/                  ilk sürümün dosyaları (Streamlit arayüzü)
 ```
